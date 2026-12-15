@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Harbor — Spot the Differences</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17' r='12' fill='%23ffb347'/%3E%3Crect x='11' y='2' width='10' height='5' rx='2' fill='%238a4b2a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Lantern Harbor</h1>
+        <p id="scene-name">Spot the differences</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat remain-stat">
+        <span class="stat-label">Still hiding</span>
+        <strong><span id="remain-count">7</span><small id="remain-total"> / 7</small></strong>
+        <div id="remain-pips" aria-hidden="true"></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <strong id="time-text">2:30</strong>
+        <div class="time-track"><div id="time-bar"></div></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <strong id="score-text">0</strong>
+        <small id="combo-text">combo ×1</small>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Blink meter</span>
+        <strong id="blink-text">ready</strong>
+        <div class="blink-track"><div id="blink-bar"></div></div>
+      </div>
+    </div>
+    <nav class="hud-actions" aria-label="Game actions">
+      <button id="hint-btn" type="button">Hint <kbd>H</kbd><span id="hint-count">3</span></button>
+      <button id="pause-btn" type="button">Pause <kbd>P</kbd></button>
+      <button id="sound-btn" type="button">Sound <kbd>M</kbd></button>
+      <button id="menu-btn" type="button">Scenes</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag tag-a">Original</span><span class="panel-hint">click a difference</span></figcaption>
+      <div class="canvas-frame" id="frame-left">
+        <canvas id="canvas-left" width="600" height="450" aria-label="Original picture"></canvas>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag tag-b">Changed</span><span class="panel-hint">or click here — same spot</span></figcaption>
+      <div class="canvas-frame" id="frame-right">
+        <canvas id="canvas-right" width="600" height="450" aria-label="Changed picture"></canvas>
+      </div>
+    </figure>
+
+    <section id="overlay" hidden>
+      <div class="overlay-card">
+        <p id="overlay-kicker">Lantern Harbor</p>
+        <h2 id="overlay-title">Spot the differences</h2>
+        <p id="overlay-body"></p>
+        <div id="scene-cards"></div>
+        <div id="overlay-actions"></div>
+        <p class="controls-line">
+          Mouse click either picture · Arrow keys move the ring, <kbd>Enter</kbd> guesses ·
+          hold <kbd>B</kbd> to blink-compare · <kbd>H</kbd> hint · wrong clicks cost 5 seconds
+        </p>
+      </div>
+    </section>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer id="footbar">
+    <span id="found-line">Found 0 of 7 — 7 still hiding</span>
+    <span class="foot-sep">·</span>
+    <span id="level-line">Scene 1 of 3</span>
+    <span class="foot-sep">·</span>
+    <span>Fast finds build your combo. Hints cost 100 points.</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
